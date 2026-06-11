@@ -1,0 +1,179 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.contenedor {
+  display: grid;
+  grid-template-rows: 60px 60px 1fr 110px;
+  height: 100vh;
+  padding: 15px;
+  gap: 12px;
+}
+
+/* HEADER */
+.titulo {
+  background: #1e293b;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #334155;
+}
+.titulo h1 {
+  font-size: 22px;
+  color: #38bdf8;
+}
+
+/* BOTONES SISTEMAS */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+}
+.btn {
+  padding: 6px 4px;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.3s;
+  text-align: center;
+}
+.btn:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+.btn.activo {
+  background: #2563eb;
+  border-color: #38bdf8;
+  color: white;
+}
+
+/* ÁREA CENTRAL */
+.area-central {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 15px;
+  height: 100%;
+  min-height: 0;
+}
+
+.figura {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden;
+  position: relative;
+  height: 380px;
+}
+area {
+  cursor: pointer;
+}
+
+/* PANEL INFO */
+.info {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  padding: 20px;
+  overflow-y: auto;
+}
+.info h2 {
+  font-size: 24px;
+  color: #38bdf8;
+  margin-bottom: 2px;
+}
+.info .sub {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+.caja {
+  background: #0f172a;
+  border-left: 4px solid #38bdf8;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.caja h4 {
+  color: #38bdf8;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.caja p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+.caja ul {
+  list-style: none;
+  margin-top: 6px;
+}
+.caja li {
+  padding: 4px 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.caja li:before {
+  content: "✓ ";
+  color: #38bdf8;
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+/* BARRA ÓRGANOS */
+.barra {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  padding: 12px 15px;
+}
+.barra h3 {
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+.chip {
+  padding: 8px 14px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+.chip:hover {
+  background: #334155;
+  border-color: #38bdf8;
+}
+.chip.activo {
+  background: #2563eb;
+  border-color: #38bdf8;
+  color: white;
+}
+
+.oculto {
+  display: none !important;
+}

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas Anatomía 10/10</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.contenedor {
+  display: grid;
+  grid-template-rows: 60px 60px 1fr 110px;
+  height: 100vh;
+  padding: 15px;
+  gap: 12px;
+}
+
+/* HEADER */
+.titulo {
+  background: #1e293b;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #334155;
+}
+.titulo h1 {
+  font-size: 22px;
+  color: #38bdf8;
+}
+
+/* BOTONES SISTEMAS */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.btn {
+  flex: 0 1 120px; /* Ancho fijo máximo para que no se hagan gigantes */
+  padding: 6px 4px; /* Menos espacio arriba/abajo y a los lados */
+  border: 2px solid #334155;
+  border-radius: 8px;
+  background: #1e293b;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 11px; /* Letra más pequeña para que ocupe menos espacio */
+  font-weight: 600;
+  transition: 0.3s;
+  text-align: center;
+}
+.btn:hover {
+  border-color: #38bdf8;
+  transform: translateY(-2px);
+}
+.btn.activo {
+  background: #2563eb;
+  border-color: #38bdf8;
+  color: white;
+}
+
+/* ÁREA CENTRAL */
+.area-central {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 15px;
+  height: 100%;
+  min-height: 0;
+}
+
+.figura {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+.figura {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  overflow: hidden;
+  position: relative;
+  height: 380px; /* Le damos una altura fija ideal para que no aplaste nada */
+}
+area {
+  cursor: pointer;
+}
+
+/* PANEL INFO */
+.info {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  padding: 20px;
+  overflow-y: auto;
+}
+.info h2 {
+  font-size: 24px;
+  color: #38bdf8;
+  margin-bottom: 2px;
+}
+.info .sub {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+.caja {
+  background: #0f172a;
+  border-left: 4px solid #38bdf8;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.caja h4 {
+  color: #38bdf8;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.caja p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+.caja ul {
+  list-style: none;
+  margin-top: 6px;
+}
+.caja li {
+  padding: 4px 0;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+.caja li:before {
+  content: "✓ ";
+  color: #38bdf8;
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+/* BARRA ÓRGANOS */
+.barra {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  padding: 12px 15px;
+}
+.barra h3 {
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+.chip {
+  padding: 8px 14px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+.chip:hover {
+  background: #334155;
+  border-color: #38bdf8;
+}
+.chip.activo {
+  background: #2563eb;
+  border-color: #38bdf8;
+  color: white;
+}
+
+.oculto {
+  display: none !important;
+}
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+  <div class="titulo">
+    <h1>🫀 ATLAS DE ANATOMÍA HUMANA</h1>
+  </div>
+
+  <div class="menu">
+    <button class="btn activo" onclick="cambiarSistema('completo', this)">👤 Cuerpo Completo</button>
+    <button class="btn" onclick="cambiarSistema('nervioso', this)">🧠 Sistema Nervioso</button>
+    <button class="btn" onclick="cambiarSistema('muscular', this)">💪 Sistema Muscular</button>
+    <button class="btn" onclick="cambiarSistema('respiratorio', this)">🫁 Respiratorio</button>
+    <button class="btn" onclick="cambiarSistema('digestivo', this)">🍽️ Digestivo</button>
+    <button class="btn" onclick="cambiarSistema('circulatorio', this)">❤️ Circulatorio</button>
+    <button class="btn" onclick="cambiarSistema('masculino', this)">🚹 Rep. Masculino</button>
+    <button class="btn" onclick="cambiarSistema('femenino', this)">🚺 Rep. Femenino</button>
+</div>
+
+  <div class="area-central">
+    <div class="figura">
+
+      <div id="contenedor-completo">
+        <img src="cuerpo_completo.jpg" usemap="#map-completo" class="img-sistema" alt="Cuerpo Completo">
+        <map name="map-completo">
+          <area shape="circle" coords="162,26,15" alt="Cerebro" onclick="mostrarOrgano('cerebro')">
+          <area shape="circle" coords="166,98,14" alt="Corazón" onclick="mostrarOrgano('corazon')">
+          <area shape="circle" coords="146,85,12" alt="Pulmón Derecho" onclick="mostrarOrgano('pulmon_der')">
+          <area shape="circle" coords="148,132,16" alt="Hígado" onclick="mostrarOrgano('higado')">
+          <area shape="circle" coords="178,140,16" alt="Estómago" onclick="mostrarOrgano('estomago')">
+          <area shape="circle" coords="142,168,14" alt="Riñón Derecho" onclick="mostrarOrgano('riñon_der')">
+        </map>
+      </div>
+<!-- CONTENEDOR MASCULINO OPTIMIZADO -->
+      <div id="contenedor-masculino" class="oculto">
+        <img src="aparato_masculino.jpg" usemap="#map-masculino" class="img-sistema" style="width: 320px; height: 352px; object-fit: contain; background: white;">
+        <map name="map-masculino">
+          <area shape="circle" coords="100,225,30" alt="Testículos" onclick="mostrarOrgano('testiculos')">
+          <area shape="rect" coords="145,200,175,260" alt="Pene" onclick="mostrarOrgano('pene')">
+          <area shape="circle" coords="160,175,18" alt="Próstata" onclick="mostrarOrgano('prostata')">
+        </map>
+      </div>
+
+      <!-- CONTENEDOR FEMENINO OPTIMIZADO -->
+      <div id="contenedor-femenino" class="oculto">
+        <img src="aparato_femenino.jpg" usemap="#map-femenino" class="img-sistema" style="width: 320px; height: 352px; object-fit: contain; background: white;">
+        <map name="map-femenino">
+          <area shape="circle" coords="75,85,22" alt="Trompa Izquierda" onclick="mostrarOrgano('trompas')">
+          <area shape="circle" coords="245,85,22" alt="Trompa Derecha" onclick="mostrarOrgano('trompas')">
+          <area shape="circle" coords="68,112,18" alt="Ovario Izquierdo" onclick="mostrarOrgano('ovarios')">
+          <area shape="circle" coords="252,112,18" alt="Ovario Derecho" onclick="mostrarOrgano('ovarios')">
+          <area shape="circle" coords="160,105,30" alt="Útero" onclick="mostrarOrgano('utero')">
+          <area shape="rect" coords="140,150,180,185" alt="Cuello Uterino" onclick="mostrarOrgano('cervix')">
+          <area shape="rect" coords="140,186,180,240" alt="Vagina" onclick="mostrarOrgano('vagina')">
+        </map>
+      </div>
+            <div id="contenedor-nervioso" class="oculto">
+        <img src="sistema_nervioso.jpg" usemap="#map-nervioso" class="img-sistema" alt="Sistema Nervioso">
+        <map name="map-nervioso">
+          <area shape="circle" coords="175,65,45" alt="Cerebro" onclick="mostrarOrgano('cerebro')">
+          <area shape="rect" coords="150,150,185,270" alt="Médula Espinal" onclick="mostrarOrgano('medula')">
+          <area shape="rect" coords="186,140,290,260" alt="Nervios" onclick="mostrarOrgano('nervios')">
+        </map>
+      </div>
+
+      <div id="contenedor-muscular" class="oculto">
+        <img src="sistema_muscular.jpg" usemap="#map-muscular" class="img-sistema" alt="Sistema Muscular">
+        <map name="map-muscular">
+          <area shape="rect" coords="130,70,190,95" alt="Pectoral" onclick="mostrarOrgano('pectoral')">
+          <area shape="rect" coords="190,90,230,135" alt="Bíceps" onclick="mostrarOrgano('biceps')">
+          <area shape="rect" coords="90,90,130,135" alt="Bíceps" onclick="mostrarOrgano('biceps')">
+          <area shape="rect" coords="145,110,175,155" alt="Abdominales" onclick="mostrarOrgano('abdominales')">
+          <area shape="rect" coords="135,175,158,225" alt="Cuádriceps" onclick="mostrarOrgano('cuadriceps')">
+          <area shape="rect" coords="130,245,190,280" alt="Gemelos" onclick="mostrarOrgano('gemelos')">
+        </map>
+      </div>
+
+      <div id="contenedor-respiratorio" class="oculto">
+        <img src="sistema_respiratorio.jpg" usemap="#map-respiratorio" class="img-sistema" alt="Sistema Respiratorio">
+        <map name="map-respiratorio">
+  <area shape="circle" coords="120,40 ,15" alt="Fosas Nasales" onclick="mostrarOrgano('fosas_nasales')">
+  <area shape="rect" coords="160,65,195,120" alt="Tráquea" onclick="mostrarOrgano('traquea')">
+  <area shape="circle" coords="200,135,15" alt="Bronquios" onclick="mostrarOrgano('bronquios')">
+
+  <area shape="circle" coords="155,175,45" alt="Pulmón Derecho" onclick="mostrarOrgano('pulmon_der')">
+  <area shape="circle" coords="245,175,45" alt="Pulmón Izquierdo" onclick="mostrarOrgano('pulmon_izq')">
+  <area shape="rect" coords="130,225,270,245" alt="Diafragma" onclick="mostrarOrgano('diafragma')">
+</map>      </div>
+
+    <div id="contenedor-digestivo" class="oculto">
+        <img src="sistema_digestivo.jpg" usemap="#map-digestivo" class="img-sistema" alt="Sistema Digestivo" style="width: 320px; height: 320px; object-fit: contain; background: white;">
+        <map name="map-digestivo">
+          <area shape="circle" coords="160,25,15" alt="Boca" onclick="mostrarOrgano('boca')">
+          
+          <area shape="rect" coords="154,42,166,110" alt="Esófago" onclick="mostrarOrgano('esofago')">
+
+          <area shape="circle" coords="120,145,20" alt="Hígado" onclick="mostrarOrgano('higado')">
+
+          <area shape="circle" coords="120,166,8" alt="Vesícula Biliar" onclick="mostrarOrgano('vesicula')">
+
+          <area shape="rect" coords="140,172,185,186" alt="Páncreas" onclick="mostrarOrgano('pancreas')">
+
+          <area shape="circle" coords="160,240,25" alt="Intestino Delgado" onclick="mostrarOrgano('intestino_delgado')">
+
+          <area shape="circle" coords="160,198,12" alt="Intestino Grueso" onclick="mostrarOrgano('intestino_grueso')">
+          <area shape="circle" coords="104,235,12" alt="Intestino Grueso" onclick="mostrarOrgano('intestino_grueso')">
+
+          <area shape="circle" coords="185,145,22" alt="Estómago" onclick="mostrarOrgano('estomago')">
+        </map>
+      </div>
+      <div id="contenedor-circulatorio" class="oculto">
+        <img src="sistema_circulatorio.jpg" usemap="#map-circulatorio" class="img-sistema" alt="Sistema Circulatorio">
+        <map name="map-circulatorio">
+          <area shape="circle" coords="166,135,32" alt="Corazón" onclick="mostrarOrgano('corazon')">
+          <area shape="rect" coords="162,170,178,270" alt="Aorta" onclick="mostrarOrgano('aorta')">
+          <area shape="rect" coords="30,190,55,270" alt="Arterias" onclick="mostrarOrgano('arterias')">
+          <area shape="rect" coords="53,190,85,270" alt="Venas" onclick="mostrarOrgano('venas')">
+        </map>
+      </div>
+</div>
+
+    <div class="info">
+      <h2 id="nombre-organo">Selecciona un órgano</h2>
+      <div class="sub" id="sub-organo">Haz clic en el cuerpo o la lista inferior</div>
+
+      <div class="caja">
+        <h4>¿QUÉ ES?</h4>
+        <p id="que-es">Toca cualquier órgano para ver su descripción completa.</p>
+      </div>
+
+      <div class="caja">
+        <h4>¿PARA QUÉ SIRVE?</h4>
+        <p id="para-que">Cada órgano cumple funciones vitales para tu cuerpo.</p>
+      </div>
+
+      <div class="caja">
+        <h4>DATOS IMPORTANTES</h4>
+        <ul id="datos-organo">
+          <li>Selecciona un órgano de color</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="barra">
+    <h3>Órganos de este sistema:</h3>
+    <div class="chips" id="lista-organos">
+      </div>
+  </div>
+</div>
+
+<script>
+// El objeto "datos" se conserva idéntico a tu lógica original
+const datos = {
+cerebro: {nombre:"Cerebro",sub:"Centro de control",que:"Órgano principal del sistema nervioso. Masa gelatinosa protegida por el cráneo.",para:"Controla pensamientos, memoria, emociones y movimientos. Regula respiración, latidos y temperatura. Procesa los 5 sentidos.",datos:["Pesa 1.4 kg, usa 20% de energía","86 mil millones de neuronas","Genera 25 watts de electricidad"]},
+corazon: {nombre:"Corazón",sub:"Bomba del cuerpo",que:"Órgano muscular hueco con 4 cavidades: 2 aurículas y 2 ventrículos.",para:"Bombea sangre oxigenada a todo el cuerpo. Late 100,000 veces al día. Envía nutrientes y recoge desechos como CO2.",datos:["Bombea 7,500 litros diario","Late 70-100 veces por minuto","Sonido 'lub-dub' son las válvulas"]},
+pulmon_der: {nombre:"Pulmón Derecho",sub:"Intercambio de oxígeno",que:"Órgano esponjoso con 3 lóbulos: superior, medio e inferior.",para:"Intercambia oxígeno por dióxido de carbono en alvéolos. Es 10% más grande que el izquierdo por el corazón.",datos:["150 millones de alvéolos","Superficie = cancha de tenis","20,000 respiraciones al día"]},
+pulmon_izq: {nombre:"Pulmón Izquierdo",sub:"Intercambio de gases",que:"Órgano respiratorio con 2 lóbulos y una incisura cardíaca.",para:"Oxigena sangre y elimina CO2. La incisura deja espacio para el corazón.",datos:["2 lóbulos vs 3 del derecho","150 millones de alvéolos","70 m² superficie total"]},
+higado: {nombre:"Hígado",sub:"Laboratorio del cuerpo",que:"Órgano interno más grande, color marrón-rojizo, dividido en 2 lóbulos.",para:"Hace 500+ funciones: filtra sangre, produce bilis, guarda azúcar, desintoxica. Único órgano que se regenera solo.",datos:["Se regenera 70% si se corta","Produce 1 litro bilis diario","Filtra sangre cada 3 minutos"]},
+estomago: {nombre:"Estómago",sub:"Digestión inicial",que:"Órgano muscular en forma de J con paredes gruesas. Capacidad 1-4 litros.",para:"Mezcla comida con ácido pH 1.5-3.5 y pepsina para digerir proteínas. Forma el quimo que pasa al intestino.",datos:["Produce 2-3 litros ácido diario","Ácido disuelve metal","Se renueva cada 3-6 días"]},
+riñon_der: {nombre:"Riñón Derecho",sub:"Filtro de sangre",que:"Órgano en forma de frijol con 1 millón de nefronas filtrantes.",para:"Filtra sangre para hacer orina. Regula presión, produce hormona para glóbulos rojos y activa vitamina D.",datos:["Filtra 180 litros diario","Produce 1-2 litros orina","Está más abajo que el izquierdo"]},
+medula: {nombre:"Médula Espinal",sub:"Cable del cuerpo",que:"Cordón nervioso dentro de la columna vertebral desde cerebro hasta zona lumbar.",para:"Transmite mensajes entre cerebro y cuerpo. Controla reflejos sin que el cerebro participe.",datos:["Mide 45 cm de largo","31 pares de nervios","Protegida por 3 meninges"]},
+nervios: {nombre:"Nervios",sub:"Red de comunicación",que:"Cables delgados que salen de la médula espinal y cerebro hacia todo el cuerpo.",para:"Llevan órdenes del cerebro a músculos y sensaciones del cuerpo al cerebro. Velocidad hasta 120 m/s.",datos:["100 mil millones de neuronas","Velocidad 120 m/s","Nervio ciático más largo"]},
+pectoral: {nombre:"Pectoral Mayor",sub:"Músculo del pecho",que:"Músculo grande y plano en forma de abanico que cubre el pecho.",para:"Mueve brazo hacia el pecho, lo rota y eleva. Principal para flexiones de pecho.",datos:["Músculo más fuerte del torso","2 cabezas: clavicular y esternal","Se usa para empujar"]},
+biceps: {nombre:"Bíceps Braquial",sub:"Flexor del brazo",que:"Músculo de 2 cabezas en parte frontal del brazo entre hombro y codo.",para:"Flexiona codo y gira palma hacia arriba. Músculo más famoso para mostrar fuerza.",datos:["2 cabezas = su nombre","Se contrae 2 millones veces/día","Músculo estético por excelencia"]},
+abdominales: {nombre:"Recto Abdominal",sub:"Músculos del abdomen",que:"Músculo largo desde pubis hasta costillas. Dividido en 'cuadritos'.",para:"Mantiene postura, protege órganos, permite doblar tronco. Forma 'six pack' con poca grasa.",datos:["4 pares de cuadritos","3 capas de músculo","Se marca con baja grasa corporal"]},
+cuadriceps: {nombre:"Cuádriceps",sub:"Músculo del muslo",que:"Grupo de 4 músculos grandes en la parte frontal del muslo.",para:"Extiende la rodilla para caminar, correr, saltar y subir escaleras. Músculo más fuerte de la pierna.",datos:["4 músculos en uno","Soporta peso al caminar","Músculo más grande del cuerpo"]},
+gemelos: {nombre:"Gemelos",sub:"Músculo de la pantorrilla",que:"2 músculos en la parte trasera de la pierna, debajo de la rodilla.",para:"Permite ponerse de puntitas y empujar al caminar/correr. Da impulso para saltar.",datos:["Calambres nocturnos comunes","Tendón de Aquiles se inserta aquí","Músculo de explosividad"]},
+traquea: {nombre:"Tráquea",sub:"Tubo del aire",que:"Tubo de 10-12 cm con 16-20 anillos de cartílago en forma de C.",para:"Lleva aire desde nariz/boca hasta bronquios. Cilios y moco atrapan polvo y bacterias.",datos:["16-20 anillos cartílago","Cilios mueven moco arriba","Traqueotomía salva vidas"]},
+bronquios: {nombre:"Bronquios",sub:"Ramas del aire",que:"2 tubos grandes que se ramifican como árbol dentro de cada pulmón.",para:"Distribuyen aire a todos los lóbulos. Se hacen más pequeños hasta bronquiolos y alvéolos.",datos:["Derecho más vertical","23 divisiones en ramas","Asma inflama bronquios"]},
+diafragma: {nombre:"Diafragma",sub:"Músculo de respiración",que:"Músculo en forma de cúpula que separa tórax de abdomen.",para:"Al contraerse baja y agranda tórax para que entre aire. Al relajarse sube y expulsa aire.",datos:["Baja 1.5 cm al inhalar","Hipo es espasmo involuntario","Músculo involuntario"]},
+fosas_nasales: {nombre:"Fosas Nasales",sub:"Entrada de aire",que:"Cavidades dentro de la nariz recubiertas de vellos y moco.",para:"Filtran, calientan y humedecen el aire antes de llegar a pulmones. Contienen receptores del olfato.",datos:["Filtran 99% partículas","Calientan aire a 37°C","Contienen 10 millones de receptores"]},
+boca: {nombre:"Boca",sub:"Inicio digestión",que:"Cavidad con dientes, lengua y glándulas salivales.",para:"Tritura alimentos, mezcla con saliva y forma bolo alimenticio. Inicio de digestión química con enzima amilasa.",datos:["32 dientes en adulto","Saliva produce 1.5 litros día","Lengua tiene 10,000 papilas"]},
+esofago: {nombre:"Esófago",sub:"Tubo de comida",que:"Tubo muscular de 25 cm que conecta garganta con estómago.",para:"Transporta comida mediante peristaltismo. Esfínteres evitan reflujo ácido al estómago.",datos:["25 cm de largo","Comida tarda 2-6 segundos","Funciona incluso boca abajo"]},
+vesicula: {nombre:"Vesícula Biliar",sub:"Reserva de bilis",que:"Órgano pequeño en forma de pera debajo del hígado.",para:"Almacena bilis concentrada. Libera bilis al intestino cuando comes grasas para digerirlas.",datos:["Almacena 50 ml bilis","Bilis verde-amarilla","Se puede vivir sin ella"]},
+pancreas: {nombre:"Páncreas",sub:"Doble función",que:"Órgano alargado detrás del estómago con cabeza, cuerpo y cola.",para:"Produce enzimas digestivas y hormonas insulina/glucagón para controlar azúcar en sangre.",datos:["1.5 litros jugo diario","Sin insulina = diabetes","15 cm de largo"]},
+intestino_delgado: {nombre:"Intestino Delgado",sub:"Absorción nutrientes",que:"Tubo enrollado de 7 metros con millones de vellosidades.",para:"Absorbe 90% nutrientes: glucosa, aminoácidos, grasas, vitamins. Superficie 250 m².",datos:["7 metros de largo","250m² por vellosidades","Flora bacteriana buena"]},
+aorta: {nombre:"Aorta",sub:"Arteria principal",que:"Arteria más grande del cuerpo, paredes gruesas y elásticas.",para:"Reparte sangre oxigenada a alta presión a todo el cuerpo. Su elasticidad absorbe presión del corazón.",datos:["Diámetro de 2.5 cm","Presión de 120 mmHg","5 litros de sangre por minuto"]},
+arterias: {nombre:"Arterias",sub:"Llevan sangre oxigenada",que:"Vasos de paredes gruesas y musculares que salen del corazón.",para:"Llevan sangre rica en oxígeno a todos los tejidos. Arterias coronarias alimentan al corazón.",datos:["Pared muscular gruesa","Pulso se siente aquí","Se contraen regulando la presión"]},
+venas: {nombre:"Venas",sub:"Regresan sangre",que:"Vasos de paredes delgadas con válvulas internas.",para:"Llevan sangre sin oxígeno de vuelta al corazón. Válvulas evitan que la sangre baje por gravedad.",datos:["Pared delgada flexible","Válvulas cada 4 cm","95% de la sangre está en venas"]},
+testiculos: {nombre:"Testículos",sub:"Glándulas masculinas",que:"Son las glándulas sexuales masculinas alojadas dentro del escroto.",para:"Se encargan de producir los espermatozoides y de liberar la hormona testosterona.",datos:["Producen millones de espermatozoides al día","Son muy sensibles a los cambios de temperatura"]},
+pene: {nombre:"Pene",sub:"Órgano cilíndrico",que:"Órgano genital externo masculino utilizado para la reproducción y la micción.",para:"Permite la salida de la orina y la transferencia de los espermatozoides hacia el aparato femenino.",datos:["Está compuesto por tejido esponjoso","Se llena de sangre durante la erección"]},
+prostata: {nombre:"Próstata",sub:"Glándula de soporte",que:"Glándula del tamaño de una nuez ubicada justo debajo de la vejiga.",para:"Produce el líquido seminal que nutre, protege y ayuda a transportar a los espermatozoides.",datos:["Crece de forma natural con la edad","Rodea la primera sección de la uretra"]},
+ovarios: {nombre:"Ovarios",sub:"Glándulas femeninas",que:"Son dos órganos con forma de almendra encargados de producir los óvulos.",para:"Producen y liberan un óvulo maduro cada mes y generan estrógeno y progesterona.",datos:["Se alternan cada mes para ovular","Contienen todos los óvulos desde el nacimiento"]},
+trompas: {nombre:"Trompas de Falopio",sub:"Conductos de paso",que:"Son dos tubos delgados que conectan directamente los ovarios con el útero.",para:"Transportan el óvulo y es el lugar exacto donde ocurre la fertilización con el espermatozoide.",datos:["Miden entre 10 y 12 cm de largo","Tienen diminutos cilios que empujan al óvulo"]},
+utero: {nombre:"Útero (Matriz)",sub:"Órgano muscular hueco",que:"Es una bolsa elástica con forma de pera invertida hecha de un músculo muy fuerte.",para:"Alberga, protege y alimenta al bebé en desarrollo durante los 9 meses de embarazo.",datos:["Se expande hasta 500 veces su tamaño original","Su capa interna se descama cada mes en la menstruación"]},
+cervix: {nombre:"Cuello Uterino (Cérvix)",sub:"Base del útero",que:"Es la parte más baja del útero que conecta directamente con el canal vaginal.",para:"Actúa como una barrera de seguridad y se dilata 10 centímetros durante el parto.",datos:["Produce moco cervical que cambia según el ciclo","Es un canal muy estrecho y firme"]},
+vagina: {nombre:"Vagina",sub:"Conducto elástico",que:"Es el canal tubular y húmedo que va desde el cuello uterino hacia el exterior.",para:"Sirve como canal de nacimiento para el bebé y como vía de salida para el flujo menstrual.",datos:["Tiene un pH ácido natural para protegerse de infecciones","Es sumamente flexible"]}
+};
+
+function cambiarSistema(sistema, boton) {
+  document.querySelectorAll('.btn').forEach(b => b.classList.remove('activo'));
+  boton.classList.add('activo');
+
+  // Oculta los contenedores de imágenes anteriores
+  document.querySelectorAll('.figura > div').forEach(div => div.classList.add('oculto'));
+  // Muestra el contenedor de la imagen del sistema actual
+  document.getElementById('contenedor-' + sistema).classList.remove('oculto');
+
+  actualizarBarra(sistema);
+
+  // Resetear panel de información inicial
+  document.getElementById('nombre-organo').textContent = "Selecciona un órgano";
+  document.getElementById('sub-organo').textContent = "Haz clic en el cuerpo o la lista inferior";
+  document.getElementById('que-es').textContent = "Toca cualquier órgano para ver su descripción completa.";
+  document.getElementById('para-que').textContent = "Cada órgano cumple funciones vitales para tu cuerpo.";
+  document.getElementById('datos-organo').innerHTML = "<li>Selecciona un órgano de color</li>";
+}
+
+function mostrarOrgano(nombre) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('activo'));
+
+  const chipCorrespondiente = document.getElementById(`chip-${nombre}`);
+  if(chipCorrespondiente) chipCorrespondiente.classList.add('activo');
+
+  const d = datos[nombre];
+  if(d) {
+    document.getElementById('nombre-organo').textContent = d.nombre;
+    document.getElementById('sub-organo').textContent = d.sub;
+    document.getElementById('que-es').textContent = d.que;
+    document.getElementById('para-que').textContent = d.para;
+    document.getElementById('datos-organo').innerHTML = d.datos.map(x => `<li>${x}</li>`).join('');
+  }
+}
+
+function actualizarBarra(sistema) {
+  const organosPorSistema = {
+    completo: ['cerebro', 'corazon', 'pulmon_der', 'higado', 'estomago', 'riñon_der'],
+    nervioso: ['cerebro', 'medula', 'nervios'],
+    muscular: ['pectoral', 'biceps', 'abdominales', 'cuadriceps', 'gemelos'],
+    respiratorio: ['fosas_nasales', 'traquea', 'bronquios', 'pulmon_der', 'pulmon_izq', 'diafragma'],
+    digestivo: ['boca', 'esofago', 'estomago', 'higado', 'vesicula', 'pancreas', 'intestino_delgado'],
+    circulatorio: ['corazon', 'aorta', 'arterias', 'venas'],
+    masculino: ['testiculos', 'pene', 'prostata'],
+    femenino: ['trompas', 'ovarios', 'utero', 'cervix', 'vagina']
+  };
+  const lista = organosPorSistema[sistema] || organosPorSistema.completo;
+  const html = lista.map(o => {
+    const nombre = datos[o] ? datos[o].nombre : o;
+    return `<div class="chip" id="chip-${o}" onclick="mostrarOrgano('${o}')">${nombre}</div>`;
+  }).join('');
+  document.getElementById('lista-organos').innerHTML = html;
+}
+
+actualizarBarra('completo');
+</script>
+</body>
+</html>
